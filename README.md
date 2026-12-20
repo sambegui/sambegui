@@ -28,13 +28,8 @@ I build the connective tissue between ITSM, identity, MDM, and cloud tools: Intu
 
 ### Stats
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=sambegui&show_icons=true&hide=stars,issues&hide_rank=true&include_all_commits=true&theme=github_dark" />
-  <img alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=sambegui&show_icons=true&hide=stars,issues&hide_rank=true&include_all_commits=true" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=sambegui&layout=compact&langs_count=6&hide=html,css,makefile,dockerfile&theme=github_dark" />
-  <img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sambegui&layout=compact&langs_count=6&hide=html,css,makefile,dockerfile" />
-</picture>
+./profile/stats.svg ./profile/top-langs.svg
+
+<sub>Counts include private repositories (aggregates only, no repo names).</sub>
 
 <sub>Intune · Entra ID · Okta · Okta Workflows · JumpCloud · Microsoft 365 · Google Workspace · PowerShell · Python · GitHub Actions CI/CD · MCP · OpenShell · Podman · Ansible · Freshservice · Jira Service Management · n8n · Claude Code · TanStack Start · Supabase</sub>
