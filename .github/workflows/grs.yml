@@ -13,6 +13,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
@@ -21,6 +22,7 @@ jobs:
           path: profile/stats.svg
           token: ${{ secrets.GH_PAT }}
           fail_on_error: true
+
       - name: Generate top languages card
         uses: stats-organization/github-readme-stats-action@v2
         with:
@@ -29,10 +31,33 @@ jobs:
           path: profile/top-langs.svg
           token: ${{ secrets.GH_PAT }}
           fail_on_error: true
+
+      - name: Fix README stats block
+        run: |
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
+
+          p = Path("README.md")
+          t = p.read_text(encoding="utf-8")
+          block = (
+              "### Stats\n\n"
+              '<img src="./profile/stats.svg" alt="GitHub stats" width="370">\n\n'
+              '<img src="./profile/top-langs.svg" alt="Top languages" width="370">\n\n'
+          )
+          t2 = re.sub(r"### Stats\b.*?(?=<sub>Counts include)", block, t, flags=re.S)
+          if t2 != t:
+              p.write_text(t2, encoding="utf-8")
+              print("README stats block rewritten")
+          else:
+              print("README stats block already fine")
+          EOF
+          git add README.md
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git add profile/*.svg README.md
           git commit -m "Update README cards" || exit 0
           git push
