@@ -28,7 +28,9 @@ I build the connective tissue between ITSM, identity, MDM, and cloud tools: Intu
 
 ### Stats
 
-./profile/stats.svg ./profile/top-langs.svg
+<img src="./profile/stats.svg" alt="GitHub stats" width="370">
+
+<img src="./profile/top-langs.svg" alt="Top languages" width="370">
 
 <sub>Counts include private repositories (aggregates only, no repo names).</sub>
 
